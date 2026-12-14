@@ -27,9 +27,6 @@ Each script in `figure/` loads the corresponding MAT file from `data/`. For exam
 | `figureS12.mat` | Water availability and flux changes for a fixed dry month |
 | `figureS13.mat` | Model fit for evaporation and its components |
 
-In Figure S2, `site_x` and `site_y` locate 137 sites on the map. The observation–model comparison uses 126 paired values in `obsTET` and `esmTET`. In Figure S12, the three columns of `mean245` and `mean585` represent changes in precipitation, transpiration and evaporation, in that order.
-
-To inspect variable names, dimensions and data types in MATLAB, run `whos('-file','data/figureS12.mat')` from the repository root.
 
 ## Data sources
 
@@ -40,19 +37,6 @@ To inspect variable names, dimensions and data types in MATLAB, run `whos('-file
 
 Use ensemble member `r1i1p1f1` for all eight models. The rows of `model_use` in `data/model_tran_use.mat` define the model order. Supply January 1980 through December 2014 for `historical` and January 2015 through December 2100 for both `ssp245` and `ssp585`. The script discards 1980 before calculating annual values.
 
-| CMIP6 variable | Description | Input unit |
-| --- | --- | --- |
-| `pr` | Precipitation | kg m⁻² s⁻¹ |
-| `tran` | Transpiration | kg m⁻² s⁻¹ |
-| `evspsblsoi` | Soil evaporation (Es) | kg m⁻² s⁻¹ |
-| `evspsblveg` | Canopy interception evaporation (Ei) | kg m⁻² s⁻¹ |
-| `rsds`, `rsus` | Downward and upward surface shortwave radiation | W m⁻² |
-| `rlds`, `rlus` | Downward and upward surface longwave radiation | W m⁻² |
-| `tas` | Near-surface air temperature | K |
-| `lai` | Leaf area index | m² m⁻² |
-| `mrsos` | Surface soil moisture for the historical ocean mask when NetCDF land fields use zeros over the ocean | kg m⁻² |
-
-Place the monthly files in `raw/` or select their parent directory when prompted. Use one of the following formats for each model and experiment.
 
 ### Native NetCDF files
 
@@ -62,7 +46,6 @@ The script reads one-dimensional `lon` and `lat` coordinates. In MATLAB, the fir
 
 ### Pregridded MAT files
 
-Place all ten analysis variables directly in the selected directory, one file per variable, model and experiment. For example, `raw/ssp245_CanESM5_pr.mat` must contain a variable named `pr`. Use the input units above and encode missing values as `NaN`. Pregridded inputs do not require `mrsos`.
 
 - Dimension order is latitude × longitude × month.
 - Latitude runs from 89.5° S to 89.5° N and longitude from 179.5° W to 179.5° E, at 1° intervals.
